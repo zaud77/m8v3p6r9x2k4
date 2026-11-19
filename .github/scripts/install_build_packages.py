@@ -18,7 +18,7 @@ import urllib.request
 
 
 HOSTS = {'archive.ubuntu.com', 'security.ubuntu.com', 'ports.ubuntu.com',
-         'old-releases.ubuntu.com', 'deb.debian.org', 'security.debian.org'}
+         'old-releases.ubuntu.com', 'snapshot.ubuntu.com', 'deb.debian.org', 'security.debian.org'}
 
 
 def resolve(host):
@@ -101,8 +101,11 @@ def sources(release, architecture, archived=False):
     if not re.fullmatch('[a-z]+', codename):
         raise ValueError('Unsupported distribution codename')
     if distro == 'ubuntu':
-        host = 'old-releases.ubuntu.com/ubuntu' if archived else (
-            'archive.ubuntu.com/ubuntu' if architecture in ('amd64', 'i386') else 'ports.ubuntu.com/ubuntu-ports')
+        if archived:
+            host = ('snapshot.ubuntu.com/ubuntu/20260114T000000Z' if codename == 'plucky'
+                    else 'old-releases.ubuntu.com/ubuntu')
+        else:
+            host = 'archive.ubuntu.com/ubuntu' if architecture in ('amd64', 'i386') else 'ports.ubuntu.com/ubuntu-ports'
         security = host if archived or architecture not in ('amd64', 'i386') else 'security.ubuntu.com/ubuntu'
         return ''.join('deb https://' + site + ' ' + suite + ' main restricted universe multiverse\n'
                        for site, suite in ((host, codename), (host, codename + '-updates'), (security, codename + '-security')))
