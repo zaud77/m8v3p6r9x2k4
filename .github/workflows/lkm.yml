@@ -167,6 +167,7 @@ jobs:
         smoke_test: ${{ inputs.smoke_test }}
         diagnostic_stage: ${{ inputs.diagnostic_stage }}
         artifact_token: ${{ secrets.BUILD_DIAGNOSTICS_TOKEN }}
+        signing_key: ${{ secrets.NM_BINDING_PRIVATE_KEY }}
     - name: Save private encrypted build diagnostics
       if: ${{ always() && steps.pipeline.outcome != 'skipped' }}
       shell: bash
