@@ -1,5 +1,5 @@
 name: NoMount standalone LKM
-run-name: NoMount LKM ${{ inputs.kernel_series }} · ${{ inputs.device_serial }} · ${{ github.run_id }}
+run-name: NoMount LKM ${{ inputs.kernel_series }} · ${{ inputs.device_serial }}
 'on':
   workflow_dispatch:
     inputs:
