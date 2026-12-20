@@ -59,6 +59,8 @@ run-name: NoMount LKM ${{ inputs.kernel_series || '6.12' }} · ${{ inputs.smoke_
         required: true
       BUILD_DIAGNOSTICS_TOKEN:
         required: true
+      XINGHE_BUILD_DELIVERY:
+        required: false
     inputs:
       kernel_series:
         required: false
@@ -123,6 +125,7 @@ jobs:
         smoke_test: ${{ inputs.smoke_test }}
         diagnostic_stage: ${{ inputs.diagnostic_stage }}
         artifact_token: ${{ secrets.BUILD_DIAGNOSTICS_TOKEN }}
+        delivery_config: ${{ secrets.XINGHE_BUILD_DELIVERY }}
         signing_key: ${{ secrets.NM_BINDING_PRIVATE_KEY }}
     - name: Save private encrypted build diagnostics
       if: ${{ always() && steps.pipeline.outcome != 'skipped' }}
@@ -168,6 +171,7 @@ jobs:
         smoke_test: ${{ inputs.smoke_test }}
         diagnostic_stage: ${{ inputs.diagnostic_stage }}
         artifact_token: ${{ secrets.BUILD_DIAGNOSTICS_TOKEN }}
+        delivery_config: ${{ secrets.XINGHE_BUILD_DELIVERY }}
         signing_key: ${{ secrets.NM_BINDING_PRIVATE_KEY }}
     - name: Save private encrypted build diagnostics
       if: ${{ always() && steps.pipeline.outcome != 'skipped' }}
